@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#0d0a11">
+  <title>Foxy Auto Converter</title>
+  <link rel="icon" href="/marca.svg" type="image/svg+xml">
+  <link rel="preload" href="/outfit.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/estilo.css">
+  <script defer src="/app.js"></script>
+</head>
+<body>
+  <div class="backdrop" aria-hidden="true"></div>
+  <main id="acesso" class="acesso">
+    <div class="quadro">
+      <section class="login">
+        <div class="arte">
+          <div class="marca"><img src="/marca.svg" width="44" height="44" alt="">FOXY</div>
+          <div class="assinatura">
+            <div class="tracos" aria-hidden="true"><b></b><b></b><b></b></div>
+            <h1>Auto <span>Converter</span></h1>
+            <p>Converta skins e roupas para o FiveM.</p>
+          </div>
+        </div>
+        <div class="credenciais">
+          <form id="entrar" method="post" action="/api/login">
+            <div class="emblema" data-icone="fingerprint"></div>
+            <h2>Entrar no painel</h2>
+            <p>Use suas credenciais para acessar a Foxy.</p>
+            <label class="campo">Usuário
+              <span class="entrada"><i data-icone="user"></i>
+                <input name="usuario" autocomplete="username" placeholder="Digite seu usuário" autocapitalize="none" required maxlength="100">
+              </span>
+            </label>
+            <label class="campo" for="senha">Senha</label>
+            <div class="entrada"><i data-icone="lock"></i>
+              <input type="password" name="senha" id="senha" autocomplete="current-password" placeholder="Digite sua senha" required maxlength="256">
+              <button id="mostrar" class="icone" type="button" aria-label="Mostrar senha" data-icone="eye"></button>
+            </div>
+            <label class="check"><input name="lembrar" type="checkbox">Manter conectado</label>
+            <p class="erro" role="alert"></p>
+            <button class="principal" type="submit">Entrar <i data-icone="arrow"></i></button>
+          </form>
+        </div>
+      </section>
+      <footer><span>© <span id="ano"></span> Foxy Auto Converter</span>
+        <span class="online" id="status">Conectando…</span></footer>
+    </div>
+  </main>
+  <div id="sistema" hidden>
+    <header>
+      <div class="largura barra">
+        <a href="#converter" class="marca"><img src="/marca.svg" width="37" height="37" alt="">FOXY</a>
+        <nav aria-label="Painel">
+          <a href="#converter"><i data-icone="layers"></i>Converter</a>
+          <a href="#skells"><i data-icone="box"></i>SKELLs</a>
+          <a href="#historico"><i data-icone="history"></i>Histórico</a>
+        </nav>
+        <div class="conta"><div class="avatar"></div><span id="usuario"></span>
+          <button type="button" class="icone" id="sair" aria-label="Sair" title="Sair" data-icone="logout"></button>
+        </div>
+      </div>
+    </header>
+    <main id="conteudo" class="largura"></main>
+  </div>
+  <dialog id="modal" aria-labelledby="titulo-modal">
+    <button type="button" class="icone fechar" aria-label="Fechar" data-acao="fechar" data-icone="x"></button>
+    <div id="janela"></div>
+  </dialog>
+  <div role="status" id="aviso" hidden></div>
+</body>
+</html>

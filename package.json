@@ -1,0 +1,21 @@
+{
+  "name": "foxy-auto-converter",
+  "version": "1.0.0",
+  "description": "Painel local da Foxy para converter skins e roupas para FiveM",
+  "main": "src/index.js",
+  "private": true,
+  "scripts": {
+    "start": "node src/index.js",
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=22.13"
+  },
+  "dependencies": {
+    "@fontsource-variable/outfit": "^5.3.1",
+    "adm-zip": "^0.5.16",
+    "dotenv": "^16.4.7",
+    "jpeg-js": "^0.4.4",
+    "pngjs": "^7.0.0"
+  }
+}

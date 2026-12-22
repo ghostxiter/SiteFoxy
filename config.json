@@ -1,0 +1,12 @@
+{
+  "marca": {
+    "nome": "Foxy",
+    "titulo": "Foxy Auto Converter"
+  },
+  "conversao": {
+    "validadeOrcamentoHoras": 24,
+    "manterResultadosDias": 7,
+    "tamanhoMaximoUploadMB": 200,
+    "maxSkellsPorUsuario": 10
+  }
+}

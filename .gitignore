@@ -1,0 +1,10 @@
+node_modules/
+data/
+.env
+saida-teste/
+*.zip
+
+# saídas de compilação do rage-tool / CodeWalker (gere com tools\compilar-rage-tool.bat)
+tools/bin/
+tools/**/bin/
+tools/**/obj/
