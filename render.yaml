@@ -1,0 +1,10 @@
+services:
+  - type: web
+    name: foxy-auto-converter
+    runtime: docker
+    plan: free
+    envVars:
+      - key: FOXY_USER
+        value: foxy
+      - key: FOXY_PASSWORD
+        sync: false

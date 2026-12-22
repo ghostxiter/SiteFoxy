@@ -1,0 +1,8 @@
+node_modules
+data
+saida-teste
+*.zip
+.env
+.git
+.gitignore
+Dockerfile

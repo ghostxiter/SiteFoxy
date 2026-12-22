@@ -20,9 +20,12 @@ function json(res, dados, status = 200) {
 }
 
 function verificarOrigem(req) {
-  const hosts = ['127.0.0.1', 'localhost'].map((h) => `${h}:${req.socket.localPort}`);
+  const hosts = new Set(['127.0.0.1', 'localhost'].map((h) => `${h}:${req.socket.localPort}`));
+  if (config.hostPublico) hosts.add(config.hostPublico);
   const { host, origin } = req.headers;
-  if (!hosts.includes(host) || (origin && origin !== `http://${host}`) ||
+  let origemHost = '';
+  try { origemHost = origin ? new URL(origin).host : ''; } catch { /* origem inválida abaixo */ }
+  if (!hosts.has(host) || (origin && origemHost !== host) ||
       (req.method !== 'GET' && req.headers['x-foxy'] !== '1')) {
     throw new ErroHttp(403, 'Origem inválida.');
   }

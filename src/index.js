@@ -122,8 +122,8 @@ if (require.main === module) {
     } else console.error(err);
     process.exitCode = 1;
   });
-  server.listen(config.porta, '127.0.0.1', () => {
-    console.log(`Foxy Auto Converter • ${url}`);
+  server.listen(config.porta, config.host, () => {
+    console.log(`Foxy Auto Converter • http://${config.host}:${config.porta}/`);
     abrir();
   });
 }
