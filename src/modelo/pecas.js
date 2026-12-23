@@ -9,7 +9,7 @@
 //      qualquer outra coisa -> uppr
 //  Acessórios + Cabelos (acc): só cabelo e acessórios, no mesmo lugar do V2; roupa e corpo ficam de fora.
 //  V2/V3/acc: anéis (Ring…) -> hand e pulseiras (Bracelet…) -> decl, separados. No V1 ficam no look.
-//  Em todos: a cabeça (Head, Face, Facepaint, MouthCrease, maquiagem) é UMA só para todas as roupas, separada:
+//  Nos closets de roupa: a cabeça (Head, Face, Facepaint, MouthCrease, maquiagem) é UMA só para todas as roupas, separada:
 //  accs no V1/V2, uppr no V3 — com uma textura por look (a, b, c…). Joias (brinco, colar, unhas), mãos e
 //  corpo vão JUNTO da peça de cima do mesmo look.
 
@@ -264,8 +264,9 @@ function montarCloset(pecas, closet) {
         porComp.get(comp).unshift({ pecas: [], vazio: true, rotulo: '(sem peça)' });
       }
     }
-    // O ped sempre tem o componente head (fica invisível: a cabeça de verdade vai no accs/uppr).
-    if (!porComp.has(0)) porComp.set(0, [{ pecas: [], vazio: true, rotulo: '(cabeça invisível do SKELL)' }]);
+    // A saída de acessórios não leva o componente head. Nos outros closets ele fica
+    // como slot técnico vazio, enquanto a cabeça real vai para accs/uppr.
+    if (closet !== 'acc' && !porComp.has(0)) porComp.set(0, [{ pecas: [], vazio: true, rotulo: '(cabeça invisível do SKELL)' }]);
     const mapa = new Map([...porComp].sort((a, b) => a[0] - b[0]));
     mapa.deixadas = deixadas;
     return mapa;

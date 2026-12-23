@@ -1,6 +1,6 @@
 const test = require('node:test');
 const assert = require('node:assert');
-const { gerarSkel, arquivosOdd, nomesDoSkel } = require('../src/modelo/openformats');
+const { gerarSkel, arquivosOdd, nomesDoSkel, mesh } = require('../src/modelo/openformats');
 const { lerMeshOpenFormats } = require('../src/modelo/pesos');
 const { gerarDds, solida } = require('../src/modelo/textura');
 
@@ -75,4 +75,10 @@ test('.odd/.odr/.mesh: pesos de cada osso, BoneCount e UV no padrão do OpenForm
   // Edit Vertex Colors: cor 255/129/0 e iluminação 0
   assert.strictEqual(mesh.match(/ \/ 255 129 0 255 \/ 0 0 0 0 \/ /g).length, 3);
   assert.doesNotMatch(mesh, /255 255 255 255/);
+});
+
+test('.mesh recusa vértices que perderam o Skin ou os pesos', () => {
+  const base = { pos: [0, 0, 0], normal: [0, 0, 1], uv: [0, 0], indices: [0, 0, 0, 0], pesos: [255, 0, 0, 0] };
+  assert.throws(() => mesh([{ vertices: [{ ...base, pesos: [0, 0, 0, 0] }], triangulos: [0, 0, 0] }], 1, (i) => i), /pesos de Skin inválidos/);
+  assert.throws(() => mesh([{ vertices: [{ ...base, indices: [1, 0, 0, 0] }], triangulos: [0, 0, 0] }], 1, (i) => i), /índice de osso inválido/);
 });

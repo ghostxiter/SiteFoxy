@@ -244,9 +244,11 @@ test('peças em arquivos separados na mesma pasta formam o mesmo look; peças de
 test('Acessórios + Cabelos: só cabelo e acessórios (roupa e corpo ficam de fora)', () => {
   const r = montarCloset(lookCompleto, 'acc');
   assert.deepStrictEqual(resumo(r), {
-    0: ['-'], 1: ['cabelo'], 4: ['-', 'mochila'], 5: ['-', 'urso', 'anel'], 6: ['-', 'estrela', 'colar', 'unhas'],
+    1: ['cabelo'], 4: ['-', 'mochila'], 5: ['-', 'urso', 'anel'], 6: ['-', 'estrela', 'colar', 'unhas'],
     7: ['-', 'oculos'], 9: ['-', 'laco'], 10: ['-', 'chupeta', 'pulseira'],
   });
+  assert.ok(!r.has(0), 'acessórios não devem criar o componente head');
+  assert.ok(r.deixadas.some((d) => d.startsWith('cabeca')));
   assert.ok(r.deixadas.some((d) => d.startsWith('blusa')));
 });
 

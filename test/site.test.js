@@ -141,6 +141,7 @@ test('o conversor não entrega um ped só com slots vazios ou recortes transpare
   mapa.dados = PNG.sync.write(png);
   const { zip } = await montarPedSims(dados);
   const resultado = new AdmZip(zip);
+  assert.ok(!resultado.getEntries().some((e) => /\^head_\d+_u\.(ydd|odd)$/i.test(e.name)));
   assert.ok(resultado.getEntry('teste_foxy/stream/teste_foxy^teef_001_u.ydd'));
   assert.ok(resultado.getEntry('teste_foxy/stream/teste_foxy^teef_diff_001_a_uni.ytd'));
   assert.ok(resultado.getEntry('teste_foxy_openformats/teste_foxy^teef_001_u.odd'));
@@ -170,7 +171,13 @@ test('SKELL com arquivos e conversão de skin The Sims com OpenFormats', { skip:
   const meshes = zip.getEntries().filter((e) => e.name.endsWith('.mesh'));
   assert.equal(meshes.length, odrs.length);
   for (const e of meshes) {
-    const linhas = zip.readAsText(e).split(/\r?\n/).filter((l) => l.includes(' / '));
+    const texto = zip.readAsText(e);
+    const linhas = texto.split(/\r?\n/).filter((l) => l.includes(' / '));
     assert.ok(linhas.length > 0 && linhas.every((l) => l.includes(' / 255 129 0 255 / 0 0 0 0 / ')));
+    assert.equal((texto.match(/\bGeometry\b/g) || []).length, 1);
+    for (const l of linhas) {
+      const pesos = l.trim().split(' / ')[1].split(/\s+/).map(Number);
+      assert.ok(Math.abs(pesos.reduce((s, p) => s + p, 0) - 1) < 1e-7);
+    }
   }
 });

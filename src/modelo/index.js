@@ -387,20 +387,28 @@ function remapearUv(u, v, r) {
 function geometriaDaVariacao(entrada, remap, transf, rig) {
   const geometrias = [];
   let vertices = 0, triangulos = 0;
+  let atual = null;
+  let mapaGrupo = new Map();
+  const nova = () => {
+    atual = { shader: 0, vertices: [], triangulos: [], mapa: new Map() };
+    geometrias.push(atual);
+    mapaGrupo = new Map();
+  };
   for (const peca of entrada.pecas) {
     const { obj } = peca;
     for (const { grupo, tex } of peca.grupos) {
       const normaisObj = grupo.faces.some((face) => face.some(([, , i]) => i < 0))
         ? calcularNormais(obj.posicoes, grupo.faces) : null;
       const r = remap.get(tex);
-      let atual = null;
-      const nova = () => { atual = { shader: 0, vertices: [], triangulos: [], mapa: new Map() }; geometrias.push(atual); };
-      nova();
+      // Todas as peças da variação usam o mesmo shader e a mesma textura já montada.
+      // Mantemos uma geometria única por drawable para que o GIMS importe um único
+      // objeto com Skin. Isso evita que o usuário precise usar Attach no 3ds Max.
+      mapaGrupo = new Map();
       for (const face of grupo.faces) {
-        if (atual.vertices.length + 3 > MAX_VERTICES_GEOMETRIA) nova();
+        if (!atual || atual.vertices.length + 3 > MAX_VERTICES_GEOMETRIA) nova();
         for (const [ip, it, inn] of face) {
           const chave = `${ip}/${it}/${inn}`;
-          let i = atual.mapa.get(chave);
+          let i = mapaGrupo.get(chave);
           if (i === undefined) {
             const uv = it >= 0 ? obj.uvs[it] : [0, 0];
             const n = inn >= 0 ? obj.normais[inn] : normaisObj[ip];
@@ -408,7 +416,7 @@ function geometriaDaVariacao(entrada, remap, transf, rig) {
             const uvFinal = remapearUv(uv[0], 1 - uv[1], r);
             i = atual.vertices.length;
             atual.vertices.push({ pos: peca.posicoes[ip], normal: transf.normal(n || [0, 0, 1]), uv: uvFinal });
-            atual.mapa.set(chave, i);
+            mapaGrupo.set(chave, i);
           }
           atual.triangulos.push(i);
         }

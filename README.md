@@ -68,8 +68,9 @@ ele trouxe ou gerado do `.yft`) e mapas normal e especular `.otx`/`.dds`. Abra o
 em uma pasta nova. O campo **Diffuse Texture** fica vazio no editor. A textura difusa fica no `.ytd` do
 resource e o `.ydd` pronto mantém a referência externa. Preserve esses arquivos ao exportar uma edição.
 As cores de vértice são `255 129 0 255` em Colour0 e `0 0 0 0` em Colour1 (Illumination).
-No 3ds Max, o **Attach** apaga o Skin da peça anexada: junte as peças e refaça o Skin (Skin Wrap a partir da peça
-original), senão ela perde a movimentação.
+No 3ds Max, a malha importada já tem **Skin e pesos em todos os vértices**. O **Attach** apaga o Skin da peça anexada.
+Edite o objeto importado diretamente. Para unir objetos, use Skin Wrap e converta o resultado para Skin antes de
+exportar. Se usar Attach, os vértices anexados ficam sem pesos de movimentação.
 
 **A cabeça** (`Head`, `Face`, `Facepaint`, `MouthCrease`, maquiagem como `Blush`, `Eyeliner`, `Lipstick`) fica
 **separada das roupas e é uma só** para todas: a malha do primeiro look que trouxer cabeça, na variação 000 (sem

@@ -74,6 +74,17 @@ function caixa(geometrias) {
  * @param {(i: number) => number} osso índice do .yft -> posição no .skel
  */
 function mesh(geometrias, totalOssos, osso) {
+  for (const g of geometrias) for (const v of g.vertices) {
+    if (!Array.isArray(v.pesos) || v.pesos.length !== 4 || !Array.isArray(v.indices) || v.indices.length !== 4) {
+      throw new Error('Vértice sem os quatro pesos de Skin no OpenFormats.');
+    }
+    if (v.pesos.some((p) => !Number.isFinite(p) || p < 0) || v.pesos.reduce((s, p) => s + p, 0) !== 255) {
+      throw new Error('Vértice com pesos de Skin inválidos no OpenFormats.');
+    }
+    if (v.indices.some((i) => !Number.isInteger(i) || i < 0 || i >= totalOssos)) {
+      throw new Error('Vértice com índice de osso inválido no OpenFormats.');
+    }
+  }
   const out = ['Version 165 32', '{', '\tLocked False', '\tSkinned True', `\tBoneCount ${totalOssos}`, '\tMask 255',
     '\tBounds', '\t{'];
   // Mesma ordem do GIMS e do DrawableModel do CodeWalker.
