@@ -13,9 +13,10 @@
   },
   "dependencies": {
     "@fontsource-variable/outfit": "^5.3.1",
-    "adm-zip": "^0.5.16",
+    "adm-zip": "^0.6.1",
     "dotenv": "^16.4.7",
     "jpeg-js": "^0.4.4",
+    "node-unrar-js": "^2.0.2",
     "pngjs": "^7.0.0"
   }
 }

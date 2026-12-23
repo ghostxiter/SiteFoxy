@@ -81,6 +81,13 @@ test('zip dentro de zip', async () => {
   assert.strictEqual(analisar(arquivos, 'roupas').conjuntos.length, 1);
 });
 
+test('abre RAR5 e percorre os arquivos extraídos', async () => {
+  // Fixture RAR5 mínimo, com testfile.txt contendo "Testing 123".
+  const rar = Buffer.from('UmFyIRoHAQAzkrXlCgEFBgAFAQGAgAAkmeyhIgICjAAGjAC2gwLQDlA6/o/BboAAAQx0ZXN0ZmlsZS50eHRUZXN0aW5nIDEyMwodd1ZRAwUEAA==', 'base64');
+  const arquivos = await extrair([{ nome: 'skin.rar', dados: rar }]);
+  assert.deepStrictEqual(arquivos.outros, ['skin/testfile.txt']);
+});
+
 test('abre .7z pelo tar do sistema', async (t) => {
   const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'teste7z-'));
   try {

@@ -10,6 +10,7 @@ const os = require('node:os');
 const path = require('node:path');
 const { execFile } = require('node:child_process');
 const AdmZip = require('adm-zip');
+const { createExtractorFromData } = require('node-unrar-js');
 const { COMPONENTES, PROPS, BASES, analisarNome, montarNome, infoComp, pad } = require('./gta');
 const { pedsMeta } = require('./templates');
 
@@ -76,6 +77,21 @@ async function lerComTar(nome, buffer) {
   }
 }
 
+/** Extrai RAR na memória, inclusive RAR5, sem depender do executável do sistema. */
+async function lerRarNaMemoria(buffer) {
+  const extractor = await createExtractorFromData({ data: Uint8Array.from(buffer).buffer });
+  const lista = [...extractor.getFileList().fileHeaders].filter((e) => !e.flags.directory);
+  if (lista.length > MAX_ENTRADAS) throw new ErroConversao(`O envio tem mais de ${MAX_ENTRADAS} arquivos.`);
+  const total = lista.reduce((s, e) => s + e.unpSize, 0);
+  if (total > MAX_TOTAL) throw new ErroConversao('O conteúdo descompactado passa de 1 GB.');
+  const extraidos = extractor.extract();
+  return [...extraidos.files].filter((e) => !e.fileHeader.flags.directory).map((e) => {
+    const dados = Buffer.from(e.extraction);
+    if (dados.length !== e.fileHeader.unpSize) throw new Error('tamanho não confere');
+    return { caminho: e.fileHeader.name, dados };
+  });
+}
+
 async function abrirCompactado(nome, buffer) {
   if (path.extname(nome).toLowerCase() === '.zip') {
     try {
@@ -83,6 +99,16 @@ async function abrirCompactado(nome, buffer) {
     } catch (e) {
       if (e instanceof ErroConversao) throw e;
       // cai para o tar abaixo (Deflate64, zip criado por outros programas, etc.)
+    }
+  }
+  if (path.extname(nome).toLowerCase() === '.rar') {
+    try {
+      return await lerRarNaMemoria(buffer);
+    } catch (e) {
+      if (e instanceof ErroConversao) throw e;
+      throw new ErroConversao(
+        `Não consegui abrir "${path.basename(nome)}". Se ele tiver senha, remova a senha; ` +
+        'se não, o arquivo pode estar corrompido ou ser um volume dividido.');
     }
   }
   try {

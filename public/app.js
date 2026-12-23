@@ -268,7 +268,7 @@ function conversor() {
     <div class="grade">
       <label class="campo">SKELL<select name="skellId"></select></label>
       <label class="campo">Formato<select name="formato"></select></label>
-      <label class="campo sims"><span>Nome do ped <small>(opcional)</small></span><input name="nomePed" maxlength="40" placeholder="Nome do arquivo"></label>
+      <label class="campo sims"><span>Nome da criança <small>(opcional)</small></span><input name="nomePed" maxlength="29" placeholder="Ex. Luna"></label>
       <label class="campo sims">Saída<select name="streamado"><option value="sim">Streamado</option><option value="nao">Não streamado</option></select></label>
     </div>
     <label class="check sims"><input name="openFormats" type="checkbox" value="sim">Incluir OpenFormats (.odd)</label>

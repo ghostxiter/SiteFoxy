@@ -16,15 +16,20 @@ const CLOSETS = {
   acc: { nome: 'Acessórios + Cabelos', desc: 'só os acessórios e o cabelo, sem roupa nem corpo' },
   v3: { nome: 'Closet V3', desc: 'peça por peça: cima, baixo, cabelo, boca, rosto, mochila, itens' },
 };
+const NOME_LOJA = 'FOXY_STORE';
 
 const comoErroConversao = (e) => (e instanceof ErroModelo ? new ErroConversao(e.message) : e);
 
-/** Spawn name válido para o FiveM a partir de um texto qualquer. */
+/** Spawn name válido para o FiveM: FOXY_STORE_NomeDaCrianca. */
 function nomeDePed(texto) {
-  return String(texto || '')
+  const nome = String(texto || '')
     .normalize('NFD').replace(/[̀-ͯ]/g, '')
-    .toLowerCase().replace(/[^a-z0-9_]+/g, '_').replace(/^_+|_+$/g, '')
-    .slice(0, 40);
+    .replace(/[^a-z0-9_]+/gi, '_').replace(/^_+|_+$/g, '')
+    .replace(/^FOXY_STORE_?/i, '')
+    .split('_').filter(Boolean)
+    .map((parte) => parte[0].toUpperCase() + parte.slice(1).toLowerCase())
+    .join('_');
+  return `${NOME_LOJA}_${nome || 'Skin'}`.slice(0, 40);
 }
 
 /** Texto do closet: "Calças/Looks: lowr_000_u ← 1.obj (Look completo) …" */

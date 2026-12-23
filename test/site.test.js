@@ -12,6 +12,7 @@ process.env.DATA_DIR = tmp;
 process.env.FOXY_USER = 'foxy';
 process.env.FOXY_PASSWORD = 'foxy';
 const { criarServidor } = require('../src');
+const { nomeDePed } = require('../src/modelo/pacote');
 const db = require('../src/db');
 const orders = require('../src/orders');
 const server = criarServidor();
@@ -86,6 +87,12 @@ test('login, sessão protegida, origem e encerramento', async () => {
   assert.equal((await http('painel', cookie)).status, 401);
 });
 
+test('nome dos arquivos de skin recebe FOXY_STORE e nome da criança', () => {
+  assert.equal(nomeDePed('luna'), 'FOXY_STORE_Luna');
+  assert.equal(nomeDePed('FOXY STORE_luna'), 'FOXY_STORE_Luna');
+  assert.equal(nomeDePed('Ana Clara'), 'FOXY_STORE_Ana_Clara');
+});
+
 test('SKELL manual, análise, cancelamento, confirmação, ZIP, slots e validade', async () => {
   const c = await login();
   const campos = { nome: 'Teste', base: 'mp_f', slot: 5 };
@@ -122,7 +129,7 @@ test('o conversor não entrega um ped só com slots vazios ou recortes transpare
   const { montarPedSims } = require('../src/modelo/pacote');
   const arquivos = await require('../src/converter').extrair([{ nome: 'skin.zip', dados: fs.readFileSync(exemplo) }]);
   const dados = {
-    arquivos, nomePed: 'teste_foxy', closet: 'acc', streamado: true, openFormats: true,
+    arquivos, nomePed: nomeDePed('teste_foxy'), closet: 'acc', streamado: true, openFormats: true,
     skell: { nome: 'Fofuxo', base: 'addon_f', escala: 1, move_z: -0.994, rotacao: 0 },
     skellArquivos: { yft: fs.readFileSync(path.join(pasta, 'skell.yft')), ymt: fs.readFileSync(path.join(pasta, 'skell.ymt')) },
   };
@@ -144,10 +151,12 @@ test('o conversor não entrega um ped só com slots vazios ou recortes transpare
   mapa.dados = PNG.sync.write(png);
   const { zip } = await montarPedSims(dados);
   const resultado = new AdmZip(zip);
+  assert.ok(resultado.getEntry('FOXY_STORE_Teste_Foxy/stream/FOXY_STORE_Teste_Foxy.yft'));
+  assert.ok(resultado.getEntry('FOXY_STORE_Teste_Foxy/stream/FOXY_STORE_Teste_Foxy.ymt'));
   assert.ok(!resultado.getEntries().some((e) => /\^head_\d+_u\.(ydd|odd)$/i.test(e.name)));
-  assert.ok(resultado.getEntry('teste_foxy/stream/teste_foxy^teef_001_u.ydd'));
-  assert.ok(resultado.getEntry('teste_foxy/stream/teste_foxy^teef_diff_001_a_uni.ytd'));
-  assert.ok(resultado.getEntry('teste_foxy_openformats/teste_foxy^teef_001_u.odd'));
+  assert.ok(resultado.getEntry('FOXY_STORE_Teste_Foxy/stream/FOXY_STORE_Teste_Foxy^teef_001_u.ydd'));
+  assert.ok(resultado.getEntry('FOXY_STORE_Teste_Foxy/stream/FOXY_STORE_Teste_Foxy^teef_diff_001_a_uni.ytd'));
+  assert.ok(resultado.getEntry('FOXY_STORE_Teste_Foxy_openformats/FOXY_STORE_Teste_Foxy^teef_001_u.odd'));
 });
 
 test('SKELL com arquivos e conversão de skin The Sims com OpenFormats', { skip: !podeTestar }, async () => {
@@ -160,8 +169,8 @@ test('SKELL com arquivos e conversão de skin The Sims com OpenFormats', { skip:
     skellId: skell.id, formato: 'sims_v3', nomePed: 'teste_foxy', openFormats: 'sim', streamado: 'nao',
   }, { 'skin.zip': fs.readFileSync(exemplo) }));
   assert.ok(p.detalhes.closet.length > 0);
-  assert.ok(zip.getEntry('teste_foxy/stream/teste_foxy.ydd'));
-  assert.ok(zip.getEntry('teste_foxy/stream/teste_foxy.ytd'));
+  assert.ok(zip.getEntry('FOXY_STORE_Teste_Foxy/stream/FOXY_STORE_Teste_Foxy.ydd'));
+  assert.ok(zip.getEntry('FOXY_STORE_Teste_Foxy/stream/FOXY_STORE_Teste_Foxy.ytd'));
   assert.ok(zip.getEntries().some((f) => f.entryName.endsWith('.odd')));
   const odrs = zip.getEntries().filter((e) => e.name.endsWith('.odr'));
   assert.ok(odrs.length > 0);
