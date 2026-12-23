@@ -14,6 +14,7 @@ const publicos = new Map([
   ['/estilo.css', ['public/estilo.css', 'text/css; charset=utf-8']],
   ['/app.js', ['public/app.js', 'text/javascript; charset=utf-8']],
   ['/foxy.png', ['public/foxy.png', 'image/png']],
+  ['/foxy-store.png', ['public/foxy-store.png', 'image/png']],
   ['/marca.svg', ['public/marca.svg', 'image/svg+xml']],
   ['/outfit.woff2', ['node_modules/@fontsource-variable/outfit/files/outfit-latin-wght-normal.woff2', 'font/woff2']],
 ]);

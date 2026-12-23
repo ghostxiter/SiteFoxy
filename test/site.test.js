@@ -71,6 +71,9 @@ async function converter(cred, fd) {
 }
 
 test('login, sessão protegida, origem e encerramento', async () => {
+  const arte = await fetch(base + '/foxy-store.png');
+  assert.equal(arte.status, 200);
+  assert.equal(arte.headers.get('content-type'), 'image/png');
   assert.equal((await http('painel')).status, 401);
   assert.equal((await http('login', '', { usuario: 'foxy', senha: 'errada' })).status, 401);
   assert.equal((await fetch(base + '/api/login', { method: 'POST', headers: { Origin: 'https://example.org' } })).status, 403);
